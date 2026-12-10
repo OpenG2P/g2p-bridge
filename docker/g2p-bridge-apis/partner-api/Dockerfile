@@ -9,12 +9,12 @@ RUN apk add --no-cache --virtual .build-deps gcc libc-dev linux-headers make \
 
 WORKDIR /app
 
-# External libs (openg2p-fastapi-common family)
+# External lib: openg2p-fastapi-common. Partner-signature verification
+# (JWTSignatureValidator, CryptoFactory, PartnerMgmtKeyStore) lives in its
+# openg2p_fastapi_common.crypto subpackage; the former auth / auth-models /
+# partner-auth packages no longer exist from fastapi-common 1.2 onwards.
 RUN pip install --no-cache-dir \
-    "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-common" \
-    "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-auth-models" \
-    "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-auth" \
-    "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-partner-auth"
+    "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-common"
 
 # Local g2p-bridge source (build context = repo root). Remaining deps
 # (g2pconnect libs, etc.) resolve from PyPI via each package's pyproject.

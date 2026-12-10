@@ -23,7 +23,6 @@ from openg2p_g2p_bridge_notification_connectors.app import (
 from openg2p_g2p_bridge_warehouse_allocator.app import (
     Initializer as WarehouseAllocatorInitializer,
 )
-from openg2p_g2pconnect_mapper_lib.app import Initializer as MapperInitializer
 
 from .helpers import AgencyHelper, ResolveHelper, WarehouseHelper
 
@@ -37,7 +36,6 @@ class Initializer(BaseInitializer):
         BankConnectorInitializer()
         NotificationConnectorInitializer()
         MapperConnectorInitializer()
-        MapperInitializer()
         ResolveHelper()
         # WarehouseHelper is always needed: it provides the sponsor bank
         # configuration for the cash path (from config when in-kind is off).

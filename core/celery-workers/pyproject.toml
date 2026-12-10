@@ -16,7 +16,6 @@ classifiers = [
   "Operating System :: OS Independent",
 ]
 dependencies = [
-  "openg2p-g2pconnect-mapper-lib >=1.1.0",
   "openg2p-g2p-bridge-models",
   "openg2p-g2p-bridge-bank-connectors",
   "openg2p-g2p-bridge-agency-allocator",

@@ -15,13 +15,12 @@ RUN apk add --no-cache --virtual .build-deps gcc libc-dev linux-headers make \
 
 WORKDIR /app
 
-# External libs (openg2p-fastapi-common family + openg2p-spar-models)
+# External libs (openg2p-fastapi-common + openg2p-spar-models). The former
+# fastapi-common auth / auth-models / partner-auth packages no longer exist from
+# fastapi-common 1.2 onwards; their crypto pieces live in openg2p_fastapi_common.crypto.
 RUN pip install --upgrade pip setuptools && \
     pip install --no-cache-dir \
         "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-common" \
-        "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-auth-models" \
-        "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-auth" \
-        "git+https://github.com/openg2p/openg2p-fastapi-common@${FASTAPI_COMMON_REF}#subdirectory=openg2p-fastapi-partner-auth" \
         "git+https://github.com/openg2p/spar@${SPAR_REF}#subdirectory=core/models"
 
 # Core (local): models + both celery roles, so the single image can run as worker

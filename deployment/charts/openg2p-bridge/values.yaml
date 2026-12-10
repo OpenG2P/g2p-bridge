@@ -641,12 +641,6 @@ g2pBridgeCeleryWorkers:
     G2P_BRIDGE_CELERY_WORKERS_DB_PORT_PBMS: 5432
     G2P_BRIDGE_CELERY_WORKERS_DB_USERNAME_PBMS: '{{ tpl .Values.global.PBMSDBUser $ }}'
 
-    G2PCONNECT_MAPPER_CLIENT_API_BASE_URL: '{{ .Values.global.g2pBridgeMapperBaseUrl }}'
-    G2PCONNECT_MAPPER_LINK_CLIENT_API_SIGN_ENABLED: false
-    G2PCONNECT_MAPPER_UPDATE_CLIENT_API_SIGN_ENABLED: false
-    G2PCONNECT_MAPPER_RESOLVE_CLIENT_API_SIGN_ENABLED: false
-    G2PCONNECT_MAPPER_UNLINK_CLIENT_API_SIGN_ENABLED: false
-
     # Bank connectors (read by ExampleBankConnector — see core/celery-workers/.env.example)
     G2P_BRIDGE_BANK_CONNECTORS_FUNDS_AVAILABLE_CHECK_URL_EXAMPLE_BANK: '{{ tpl .Values.global.g2pBridgeExampleBankBaseUrl $ }}/check_funds'
     G2P_BRIDGE_BANK_CONNECTORS_FUNDS_BLOCK_URL_EXAMPLE_BANK: '{{ tpl .Values.global.g2pBridgeExampleBankBaseUrl $ }}/block_funds'
